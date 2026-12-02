@@ -4,8 +4,10 @@ import 'package:get/get.dart';
 import 'package:salaty/controller/auth/sign_up_controller.dart';
 import 'package:salaty/core/functions/validinput.dart';
 
-import 'package:salaty/core/theme/colors.dart';
+
 import 'package:salaty/view/auth/widgets/custom_textfield.dart';
+import 'package:salaty/view/auth/widgets/social_login_buttons.dart';
+
 
 class SignUp extends StatelessWidget {
   SignUp({super.key}) {
@@ -69,7 +71,7 @@ class SignUp extends StatelessWidget {
                     SizedBox(height: 10),
                     CustomTextFormfield(
                       hintText: "Enter_your_email_or_phone".tr,
-                      prefixIcon: Icons.person_outlined,
+                      prefixIcon: Icons.email_outlined,
                       controllertextfield: controllerImp.email,
                       valid: (val) {
                         return validInput(val!, "email", 3, 50);
@@ -87,7 +89,7 @@ class SignUp extends StatelessWidget {
                     CustomTextFormfield(
                       hintText: "Enter_your_password".tr,
 
-                      prefixIcon: Icons.person_outlined,
+                      prefixIcon: Icons.password,
                       controllertextfield: controllerImp.password,
                       valid: (val) {
                         return validInput(val!, "password", 5, 12);
@@ -96,69 +98,45 @@ class SignUp extends StatelessWidget {
 
                     SizedBox(height: 20),
 
-                    //Confrim password
-                    // Text(
-                    //   "Confrim_password".tr,
-                    //   style: TextStyle(fontWeight: FontWeight.bold),
-                    // ),
-                    // const SizedBox(height: 8),
-                    // TextField(
-                    //   decoration: InputDecoration(
-                    //     hintText: "Enter_your_Confrim_password".tr,
-
-                    //     prefixIcon: const Icon(Icons.lock_outline),
-                    //     suffixIcon: const Icon(Icons.visibility_outlined),
-                    //     filled: true,
-                    //     fillColor: Color(0xfff1f5f9),
-                    //     focusedBorder: OutlineInputBorder(
-                    //       borderRadius: BorderRadius.circular(15),
-                    //       borderSide: const BorderSide(color: Colors.blue, width: 2),
-                    //     ),
-                    //     border: OutlineInputBorder(
-                    //       borderRadius: BorderRadius.circular(15),
-                    //       borderSide: BorderSide.none,
-                    //     ),
-                    //   ),
-                    // ),
-
+                   
                     //==============================================================
                     //button sign up
                     //==============================================================
-                  SizedBox(
-  width: double.infinity,
-  height: 50,
-  child: GetBuilder<SignUpControllerImp>(
-    builder: (controller) => ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: splash_screenColors,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(15),
-        ),
-      ),
-      onPressed: controller.isLoading
-          ? null
-          : () {
-              controller.signUp();
-            },
-      child: controller.isLoading
-          ? const SizedBox(
-              height: 20,
-              width: 20,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: Colors.white,
-              ),
-            )
-          : Text(
-              "Create_Account".tr,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 18,
-              ),
-            ),
-    ),
-  ),
-),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 50,
+                      child: GetBuilder<SignUpControllerImp>(
+                        builder: (controller) => ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.teal,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(15),
+                            ),
+                          ),
+                          onPressed: controller.isLoading
+                              ? null
+                              : () {
+                                  controller.signUp();
+                                },
+                          child: controller.isLoading
+                              ? const SizedBox(
+                                  height: 20,
+                                  width: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : Text(
+                                  "Create_Account".tr,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                        ),
+                      ),
+                    ),
                     //=====================================
                     //Alreadyaccount
                     //=================================
@@ -167,15 +145,21 @@ class SignUp extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text("Already_have_an_account".tr),
+                          Text(
+                            "Already_have_an_account".tr,
+                            style: TextStyle(color: Colors.grey),
+                          ),
+                          SizedBox(width: 10),
                           GestureDetector(
                             onTap: () {
                               controllerImp.goToSignIn();
                             },
+
                             child: Text(
                               "Sign_in".tr,
                               style: TextStyle(
-                                color: Colors.blue,
+                                fontSize: 15,
+                                color: Colors.teal,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -183,6 +167,9 @@ class SignUp extends StatelessWidget {
                         ],
                       ),
                     ),
+                      // Login Form
+    const SocialLoginButtons(),
+               
                   ],
                 ),
               ),

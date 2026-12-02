@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
 import 'package:salaty/controller/order_controller.dart';
-import 'package:salaty/core/constant/route.dart';
+import 'package:salaty/route/route.dart';
 import 'package:salaty/models/order_model.dart';
 
 class Orders extends StatefulWidget {

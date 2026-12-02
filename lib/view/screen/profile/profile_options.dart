@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:salaty/controller/auth/auth_controller.dart';
 import 'package:salaty/controller/order_controller.dart';
 import 'package:salaty/controller/profile_controller.dart';
-import 'package:salaty/core/constant/route.dart';
+import 'package:salaty/route/route.dart';
 import 'package:salaty/core/localization/local_change.dart';
 import 'package:salaty/core/services/location_service.dart';
 import 'package:url_launcher/url_launcher.dart';

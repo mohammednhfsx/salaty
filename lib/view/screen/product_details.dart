@@ -36,13 +36,13 @@ class ProductDetails extends StatelessWidget {
 
       // ✅ زر ثابت في الأسفل
       bottomNavigationBar: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 20),
         decoration: BoxDecoration(
           color: Colors.white,
           boxShadow: [
             BoxShadow(
                 // ignore: deprecated_member_use
-                color: Colors.black.withOpacity(0.08), blurRadius: 10)
+                color: Colors.black.withOpacity(0.10), blurRadius: 10)
           ],
         ),
         child: Row(

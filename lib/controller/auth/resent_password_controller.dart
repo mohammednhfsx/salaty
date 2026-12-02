@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:salaty/core/constant/route.dart';
+import 'package:salaty/route/route.dart';
 import 'package:salaty/view/auth/fogotPassword/success_resetpassword.dart';
 
 abstract class ResentPasswordController extends GetxController {

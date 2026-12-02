@@ -1,7 +1,7 @@
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import 'package:salaty/Admin/admin.dart';
 
-import 'package:salaty/core/constant/route.dart';
+import 'package:salaty/route/route.dart';
 import 'package:salaty/bindings/admin_orders_binding.dart';
 import 'package:salaty/Admin/admin_orders_screen.dart';
 

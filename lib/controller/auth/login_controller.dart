@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'package:salaty/core/constant/route.dart';
+import 'package:salaty/route/route.dart';
 import 'package:salaty/controller/auth/auth_controller.dart';
 import 'package:salaty/view/auth/fogotPassword/resetpassword.dart';
 

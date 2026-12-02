@@ -4,7 +4,7 @@ import 'package:lottie/lottie.dart';
 import 'package:salaty/controller/cart/cart_controller.dart';
 
 import 'package:salaty/controller/order_controller.dart';
-import 'package:salaty/core/constant/route.dart';
+import 'package:salaty/route/route.dart';
 
 class Cart extends StatelessWidget {
   const Cart({super.key});

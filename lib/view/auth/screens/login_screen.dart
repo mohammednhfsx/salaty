@@ -3,12 +3,11 @@ import 'package:get/get.dart';
 import 'package:salaty/controller/auth/login_controller.dart';
 import 'package:salaty/core/functions/validinput.dart';
 import 'package:salaty/core/localization/local_change.dart';
-
-import 'package:salaty/core/theme/colors.dart';
 import 'package:salaty/view/auth/widgets/custom_text_body.dart';
 import 'package:salaty/view/auth/widgets/custom_text_lable.dart';
 import 'package:salaty/view/auth/widgets/custom_text_title.dart';
 import 'package:salaty/view/auth/widgets/custom_textfield.dart';
+import 'package:salaty/view/auth/widgets/social_login_buttons.dart';
 
 // ignore: must_be_immutable
 class LoginScreen extends GetView<LocaleController> {
@@ -87,7 +86,7 @@ class LoginScreen extends GetView<LocaleController> {
                       },
                       child: Text(
                         "Forget_password".tr,
-                        style: TextStyle(color: splash_screenColors),
+                        style: TextStyle(color: Colors.teal),
                       ),
                     ),
                   ),
@@ -97,7 +96,7 @@ class LoginScreen extends GetView<LocaleController> {
                     height: 50,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: splash_screenColors,
+                        backgroundColor: Colors.teal,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15),
                         ),
@@ -112,19 +111,27 @@ class LoginScreen extends GetView<LocaleController> {
                             ? CircularProgressIndicator(color: Colors.white)
                             : Text(
                                 "Sign_in".tr,
-                                style: TextStyle(color: Colors.white),
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 16,
+                                ),
                               ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 100),
+                  const SizedBox(height: 50),
 
                   /// Sign up
                   Center(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text("Don't_have_an_account".tr),
+                        Text(
+                          "Don't_have_an_account".tr,
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                        const SizedBox(width: 10),
                         GestureDetector(
                           onTap: () {
                             conroller.goToSignUp();
@@ -132,7 +139,8 @@ class LoginScreen extends GetView<LocaleController> {
                           child: Text(
                             "Sign_Up".tr,
                             style: TextStyle(
-                              color: Colors.blue,
+                              fontSize: 15,
+                              color: Colors.teal,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -140,6 +148,10 @@ class LoginScreen extends GetView<LocaleController> {
                       ],
                     ),
                   ),
+                  const SizedBox(height: 30),
+
+                  // Login Form
+                  const SocialLoginButtons(),
                 ],
               ),
             ),

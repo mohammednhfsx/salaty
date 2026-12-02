@@ -1,6 +1,6 @@
 
 import 'package:get/get.dart';
-import 'package:salaty/core/constant/route.dart';
+import 'package:salaty/route/route.dart';
 
 
 

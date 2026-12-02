@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:salaty/Admin/admin.dart';
 import 'package:salaty/controller/auth/auth_controller.dart';
 import 'package:salaty/controller/home/product_controller.dart';
-import 'package:salaty/core/constant/route.dart';
+import 'package:salaty/route/route.dart';
 
 import 'package:salaty/core/widgets/custom_container_off.dart';
 import 'package:salaty/core/widgets/custom_text.dart';
@@ -20,21 +20,17 @@ class HomeContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FA), 
+      backgroundColor: const Color(0xFFF7F9FA),
       floatingActionButton: GetBuilder<AuthController>(
         builder: (controller) {
           if (controller.isAdmin) {
             return FloatingActionButton(
               elevation: 4,
-              backgroundColor: const Color(0xFF009688), 
+              backgroundColor: const Color(0xFF009688),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: const Icon(
-                Icons.add,
-                color: Colors.white,
-                size: 28,
-              ),
+              child: const Icon(Icons.add, color: Colors.white, size: 28),
               onPressed: () {
                 Get.toNamed("/AddProductPage");
               },
@@ -57,7 +53,7 @@ class HomeContent extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 10),
-                
+
                 // ── Header (Logo & Notifications) ──
                 GetBuilder<AuthController>(
                   builder: (controller) {
@@ -95,7 +91,7 @@ class HomeContent extends StatelessWidget {
                                     color: Colors.black.withOpacity(0.04),
                                     blurRadius: 10,
                                     offset: const Offset(0, 4),
-                                  )
+                                  ),
                                 ],
                               ),
                               child: Stack(
@@ -133,7 +129,7 @@ class HomeContent extends StatelessWidget {
 
                 // ── شريط البحث ──
                 const SearchHome(),
-                
+
                 const SizedBox(height: 24),
 
                 // ── قسم الفئات (Categories) ──
@@ -142,21 +138,17 @@ class HomeContent extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                       CustomText(
+                      CustomText(
                         text: "Categories".tr,
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
-                     
                     ],
                   ),
                 ),
                 const SizedBox(height: 16),
 
-                const SizedBox(
-                  height: 45, 
-                  child: ListViewGategories(),
-                ),
+                const SizedBox(height: 45, child: ListViewGategories()),
 
                 const SizedBox(height: 24),
 
@@ -166,7 +158,7 @@ class HomeContent extends StatelessWidget {
                 const SizedBox(height: 30),
 
                 // ── عنوان المنتجات ──
-                 Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16),
                   child: CustomText(
                     text: "All_Products".tr,
@@ -188,16 +180,24 @@ class HomeContent extends StatelessWidget {
                     }
 
                     if (controller.products.isEmpty) {
-                      return  Padding(
+                      return Padding(
                         padding: EdgeInsets.all(40),
                         child: Center(
                           child: Column(
                             children: [
-                              Icon(Icons.inventory_2_outlined, size: 60, color: Colors.grey),
+                              Icon(
+                                Icons.inventory_2_outlined,
+                                size: 60,
+                                color: Colors.grey,
+                              ),
                               SizedBox(height: 12),
                               Text(
-                             "No_products_yet".tr,
-                                style: TextStyle(color: Colors.grey, fontSize: 16, fontWeight: FontWeight.w500),
+                                "No_products_yet".tr,
+                                style: TextStyle(
+                                  color: Colors.grey,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
                             ],
                           ),
@@ -208,12 +208,16 @@ class HomeContent extends StatelessWidget {
                     return GridView.builder(
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
                       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
                         crossAxisSpacing: 16,
                         mainAxisSpacing: 16,
-                        childAspectRatio: 0.65, // تم ضبط النسبة لتلائم الصور والنصوص بشكل مريح
+                        childAspectRatio:
+                            0.65, // تم ضبط النسبة لتلائم الصور والنصوص بشكل مريح
                       ),
                       itemCount: controller.filteredProducts.length,
                       itemBuilder: (context, index) {
@@ -223,7 +227,7 @@ class HomeContent extends StatelessWidget {
                     );
                   },
                 ),
-                
+
                 const SizedBox(height: 30),
               ],
             ),
@@ -234,7 +238,7 @@ class HomeContent extends StatelessWidget {
   }
 
   // ── تصميم بطاقة المنتج (Product Card) ──
-  Widget _buildProductCard(ProductModel  product) {
+  Widget _buildProductCard(ProductModel product) {
     return InkWell(
       onTap: () {
         Get.to(() => ProductDetails(), arguments: product);
@@ -250,7 +254,7 @@ class HomeContent extends StatelessWidget {
               color: Colors.black.withOpacity(0.04),
               blurRadius: 15,
               offset: const Offset(0, 5),
-            )
+            ),
           ],
         ),
         child: Column(
@@ -264,7 +268,7 @@ class HomeContent extends StatelessWidget {
                   Container(
                     width: double.infinity,
                     decoration: const BoxDecoration(
-                        color: Colors.white,// لون خلفية هادئ للصور لإبرازها
+                      color: Colors.white, // لون خلفية هادئ للصور لإبرازها
                       borderRadius: BorderRadius.vertical(
                         top: Radius.circular(20),
                       ),
@@ -275,23 +279,25 @@ class HomeContent extends StatelessWidget {
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(12.0),
-                        child:CachedNetworkImage(
-        imageUrl:  product.image,
-       placeholder: (context, url) {
-                               return const Center(
-                                  child: CircularProgressIndicator(color:Colors.teal ,));
-                              
-                            },
+                        child: CachedNetworkImage(
+                          imageUrl: product.image,
+                          placeholder: (context, url) {
+                            return const Center(
+                              child: CircularProgressIndicator(
+                                color: Colors.teal,
+                              ),
+                            );
+                          },
                           //if the image Fails to load
                           errorWidget: (context, url, error) {
-                       return Image(image: AssetImage("assets/images/22100c69-af75-4b19-977a-55c20bbefb4e.webp"));
-  })
-                        
-                        
-                        
-                        
-                        
-                        
+                            return Image(
+                              image: AssetImage(
+                                "assets/images/22100c69-af75-4b19-977a-55c20bbefb4e.webp",
+                              ),
+                            );
+                          },
+                        ),
+
                         // Image.network(
                         //   product.image,
                         //   fit: BoxFit.contain,
@@ -333,7 +339,7 @@ class HomeContent extends StatelessWidget {
                                 // ignore: deprecated_member_use
                                 color: Colors.black.withOpacity(0.1),
                                 blurRadius: 4,
-                              )
+                              ),
                             ],
                           ),
                           child: PopupMenuButton<String>(
@@ -358,9 +364,18 @@ class HomeContent extends StatelessWidget {
                                 value: 'edit',
                                 child: Row(
                                   children: const [
-                                    Icon(Icons.edit_outlined, color: Colors.blue, size: 20),
+                                    Icon(
+                                      Icons.edit_outlined,
+                                      color: Colors.blue,
+                                      size: 20,
+                                    ),
                                     SizedBox(width: 10),
-                                    Text("تعديل", style: TextStyle(fontWeight: FontWeight.w600)),
+                                    Text(
+                                      "تعديل",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -368,9 +383,18 @@ class HomeContent extends StatelessWidget {
                                 value: 'delete',
                                 child: Row(
                                   children: const [
-                                    Icon(Icons.delete_outline, color: Colors.red, size: 20),
+                                    Icon(
+                                      Icons.delete_outline,
+                                      color: Colors.red,
+                                      size: 20,
+                                    ),
                                     SizedBox(width: 10),
-                                    Text("حذف", style: TextStyle(fontWeight: FontWeight.w600)),
+                                    Text(
+                                      "حذف",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -448,7 +472,7 @@ class HomeContent extends StatelessWidget {
                             color: Color(0xFF009688),
                             size: 16,
                           ),
-                        )
+                        ),
                       ],
                     ),
                   ],

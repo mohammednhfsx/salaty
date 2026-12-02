@@ -11,13 +11,13 @@ import 'package:salaty/core/localization/local_change.dart';
 import 'package:salaty/route.dart';
 import 'package:salaty/core/localization/lang/translation.dart';
 import 'package:salaty/core/services/services.dart';
-import 'firebase_options.dart';
+import 'firebase service/firebase_options.dart';
 
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // 1: Firebase أولاً
+  // 1: Firebase 
 await Firebase.initializeApp(
   options: DefaultFirebaseOptions.currentPlatform,
 );
@@ -28,7 +28,7 @@ await Firebase.initializeApp(
   // 3: Services
   await initialServices();
 
-  // 4: الإشعارات
+  // 4: Notifications
 // await NotificationService().initialize();
 
   // 5: Controllers

@@ -2,7 +2,7 @@
 import 'package:get/get.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:salaty/core/constant/route.dart';
+import 'package:salaty/route/route.dart';
 import 'package:salaty/core/services/notification_service.dart';
 
 class AuthController extends GetxController {

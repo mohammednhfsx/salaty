@@ -8,7 +8,7 @@ class CustomTextBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       textbody,
-      style: TextStyle(color: Colors.grey[600], fontSize: 18),
+      style: TextStyle(color: Colors.grey[600], fontSize: 14),
     );
   }
 }

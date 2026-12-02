@@ -36,7 +36,7 @@ class CustomTextFormfield extends StatelessWidget {
         fillColor: Color(0xfff1f5f9),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
-          borderSide: const BorderSide(color: Colors.blue, width: 2),
+          borderSide: const BorderSide(color: Colors.teal, width: 2),
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
